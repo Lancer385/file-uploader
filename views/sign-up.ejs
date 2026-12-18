@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up</title>
+</head>
+<body>
+  <h1>Sign Up</h1>
+  <form action="/sign-up" method="POST" onsubmit="return validatePasswords()">
+    <label for="username">Username</label>
+    <input id="username" name="username" placeholder="username" type="text" required/>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" required/>
+    <label for="confirmPassword">Confirm Password</label>
+    <input id="confirmPassword" name="confirmPassword" type="password" required/>
+    <div id="errorMsg" style="color: red; margin: 8px 0;">
+    </div>
+    <button type="submit">Sign Up</button>
+    <% if (locals.errors) { %>
+      <%- include("partials/errors", { errors: errors }) %>
+    <% }%>
+  </form>
+</body>
+
+<script>
+  function validatePasswords() {
+  const password = document.getElementById("password").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+  const errorMsg = document.getElementById("errorMsg");
+
+  if (password !== confirmPassword) {
+    errorMsg.textContent = "Passwords do not match.";
+    return false;
+  }
+
+  errorMsg.textContent = "";
+  return true;
+}
+</script>
+</html>

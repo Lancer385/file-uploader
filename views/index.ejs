@@ -1,11 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <title>Log In</title>
 </head>
 <body>
-    hello world
+  <div class="user">
+    <% if (locals.user) {%>
+      <h1>WELCOME BACK <%= user.username %></h1>
+      <a href="/log-out">LOG OUT</a>
+    <% } else { %>
+      <a href="/log-in">LOG IN</a>
+    <%}%>
+  </div>
 </body>
 </html>
