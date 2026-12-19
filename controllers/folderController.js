@@ -13,4 +13,13 @@ async function rootFoldersGet(req, res) {
   }
 }
 
-export { rootFoldersGet };
+async function folderGet(req, res) {
+  try {
+    const folder = await getFolder(req.user.id, req.params.dest);
+    res.render("folder", { folder: folder });
+  } catch (error) {
+    throw new Error(error);
+  }
+}
+
+export { rootFoldersGet, folderGet };
