@@ -10,6 +10,7 @@ import "./utils/passport.js";
 import sessionConfigs from "./utils/session.js";
 import CustomError from "./utils/customError.js";
 import userRouter from "./routes/userRouter.js";
+import folderRouter from "./routes/folderRouter.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -37,6 +38,7 @@ app.use(express.static("public"));
 app.use(session(sessionConfigs));
 app.use(passport.session());
 
+app.use("/myfiles", folderRouter);
 app.use("/auth", userRouter);
 app.use("/", indexRouter);
 
