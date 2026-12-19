@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Log In</title>
+  <title>Home</title>
 </head>
 <body>
   <div class="user">
@@ -12,6 +12,7 @@
       <form action="/upload-file" method="post" enctype="multipart/form-data">
         <input type="file" name="uploaded_file" id="uploaded_file">
         <button type="submit">upload</button>
+        <a href="/myfiles">My Files</a>
       </form>
     <% } else { %>
       <a href="/auth/log-in">LOG IN</a>
