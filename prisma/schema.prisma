@@ -19,4 +19,17 @@ model User {
   username  String   @unique
   password  String   @db.VarChar(60)
   createdAt DateTime @default(now())
+  folders   Folder[]
+}
+
+model Folder {
+  id              Int @id @default(autoincrement())
+  dest            String  @unique @default(uuid()) @db.Uuid
+  name            String
+  user            User?  @relation(fields: [userId], references: [id])
+  userId          Int?  
+  parentFolder    Folder? @relation("Foldertofolder", fields: [parentId], references: [id])
+  children        Folder[] @relation("Foldertofolder")
+  parentId        Int?
+  createdAt       DateTime @default(now())
 }
