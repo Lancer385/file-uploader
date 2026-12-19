@@ -9,6 +9,7 @@ import indexRouter from "./routes/indexRouter.js";
 import "./utils/passport.js";
 import sessionConfigs from "./utils/session.js";
 import CustomError from "./utils/customError.js";
+import userRouter from "./routes/userRouter.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -36,7 +37,9 @@ app.use(express.static("public"));
 app.use(session(sessionConfigs));
 app.use(passport.session());
 
+app.use("/auth", userRouter);
 app.use("/", indexRouter);
+
 /* eslint-disable-next-line no-unused-vars */
 app.use((req, res) => {
   throw new CustomError("Page not found", 404);

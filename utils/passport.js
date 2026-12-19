@@ -1,6 +1,6 @@
 import { compare } from "bcryptjs";
 import { Strategy as LocalStrategy } from "passport-local";
-import { getUserByID, getUserByUsername } from "../db/queries.js";
+import { getUserByID, getUserByUsername } from "../db/userQueries.js";
 import passport from "passport";
 
 passport.use(

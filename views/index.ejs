@@ -8,9 +8,9 @@
   <div class="user">
     <% if (locals.user) {%>
       <h1>WELCOME BACK <%= user.username %></h1>
-      <a href="/log-out">LOG OUT</a>
+      <a href="/auth/log-out">LOG OUT</a>
     <% } else { %>
-      <a href="/log-in">LOG IN</a>
+      <a href="/auth/log-in">LOG IN</a>
     <%}%>
   </div>
 </body>

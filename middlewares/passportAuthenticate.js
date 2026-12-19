@@ -2,6 +2,6 @@ import passport from "passport";
 
 export const passportAuthenticate = passport.authenticate("local", {
   successRedirect: "/",
-  failureRedirect: "/log-in",
+  failureRedirect: "/auth/log-in",
   failureMessage: true,
 });

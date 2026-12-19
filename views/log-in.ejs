@@ -7,7 +7,7 @@
 </head>
 <body>
     <h1>please log in</h1>
-    <form action="/log-in" method="POST">
+    <form action="/auth/log-in" method="POST">
         <label for="username">Username</label>
         <input id="username" name="username" placeholder="username" type="text" />
         <label for="password">Password</label>
@@ -20,6 +20,6 @@
         <%- include("partials/errors", { errors: errors }) %>
         <% }%>
     </form>
-    <a href="/sign-up">sign up here</a>
+    <a href="/auth/sign-up">sign up here</a>
 </body>
 </html>
