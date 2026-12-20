@@ -7,9 +7,7 @@
 </head>
 <body>
     <% if (locals.folders) {%>
-        <% for (const folder of folders) {%>
-            <a href="/myfiles/folder/<%=folder.dest%>"><%= folder.name %></a>
-        <% } %>
+        <%- include("partials/folderList", { folders: folders }) %>
     <% } %>
 </body>
 </html>
