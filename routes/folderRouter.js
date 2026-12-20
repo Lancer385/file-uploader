@@ -1,5 +1,6 @@
 import {
   createFolderPost,
+  editFolderPost,
   folderGet,
   rootFoldersGet,
 } from "../controllers/folderController.js";
@@ -11,4 +12,5 @@ folderRouter.get("/", rootFoldersGet);
 folderRouter.get("/folder/:dest", folderGet);
 folderRouter.post("/create", createFolderPost);
 folderRouter.post("/folder/:dest/create", createFolderPost);
+folderRouter.post("/folder/:dest/edit", editFolderPost);
 export default folderRouter;
