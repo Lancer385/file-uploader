@@ -1,3 +1,37 @@
 <% for (const folder of folders) {%>
-    <a href="/myfiles/folder/<%=folder.dest%>"><%= folder.name %></a>
+    <a href="/myfiles/folder/<%=folder.dest%>"><span class="folder" id="<%= folder.dest %>"><%= folder.name %></span></a>
+    <button command="show-modal" commandfor="edit-modal" class="update_button" data-dest="<%= folder.dest %>">update</button>
 <% } %>
+<script>
+    const buttons  = document.querySelectorAll(".update_button");
+    const form   = document.querySelector(".updateForm");
+    buttons.forEach(b => {
+        // get the destination of each folder and set the form action to target said folder.
+        const updateLink = `/myfiles/folder/${b.dataset.dest}/edit`
+        b.addEventListener('click', () => {
+            form.action = updateLink;
+        });
+    })
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const url = form.action;
+        const data = Object.fromEntries(new FormData(form));
+        try {
+            const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+            });
+            const result = await response.json();
+            if (!response.ok) {
+            throw new Error(result.message || 'Something went wrong');
+            }
+            console.log(result)
+            document.querySelector("#edit-modal").close();
+            document.getElementById(result.dest).textContent = result.name;
+        } catch (error) {
+            console.error('Submit failed:', error.message);
+            alert(error.message);
+        }
+    })
+</script>
