@@ -33,4 +33,24 @@ async function createFolder(name, user, destination) {
   });
 }
 
-export { getRootFolders, getFolder, createFolder };
+async function updateFolderName(name, user, destination) {
+  return await prisma.folder.update({
+    where: { dest: destination, userId: user },
+    data: {
+      name: name,
+    },
+  });
+}
+
+async function deleteFolder(user, destination) {
+  return await prisma.folder.delete({
+    where: { dest: destination, userId: user },
+  });
+}
+export {
+  getRootFolders,
+  getFolder,
+  createFolder,
+  updateFolderName,
+  deleteFolder,
+};
