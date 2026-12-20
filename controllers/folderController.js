@@ -22,4 +22,18 @@ async function folderGet(req, res) {
   }
 }
 
-export { rootFoldersGet, folderGet };
+async function createFolderPost(req, res) {
+  try {
+    const name = req.body.folder_name;
+    if (req.params.dest !== undefined) {
+      await createFolder(name, req.user.id, req.params.dest);
+      res.redirect(`/myfiles/folder/${req.params.dest}`);
+    } else {
+      await createFolder(name, req.user.id);
+      res.redirect(`/myfiles`);
+    }
+  } catch (error) {
+    throw new Error(error);
+  }
+}
+export { rootFoldersGet, folderGet, createFolderPost };
