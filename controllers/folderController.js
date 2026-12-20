@@ -2,6 +2,7 @@ import {
   getFolder,
   getRootFolders,
   createFolder,
+  updateFolderName,
 } from "../db/folderQueries.js";
 
 async function rootFoldersGet(req, res) {
@@ -36,4 +37,14 @@ async function createFolderPost(req, res) {
     throw new Error(error);
   }
 }
-export { rootFoldersGet, folderGet, createFolderPost };
+
+async function editFolderPost(req, res) {
+  const name = req.body.folder_name;
+  try {
+    const result = await updateFolderName(name, req.user.id, req.params.dest);
+    return res.json({ name: result.name, dest: result.dest });
+  } catch (error) {
+    throw new Error(error);
+  }
+}
+export { rootFoldersGet, folderGet, createFolderPost, editFolderPost };
