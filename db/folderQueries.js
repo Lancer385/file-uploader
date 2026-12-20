@@ -15,7 +15,7 @@ async function getFolder(user, destnation) {
       dest: destnation,
       userId: user,
     },
-    include: { children: true },
+    include: { children: true, parentFolder: { select: { dest: true } } },
   });
 }
 async function createFolder(name, user, destination) {
