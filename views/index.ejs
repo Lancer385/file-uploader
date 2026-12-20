@@ -9,11 +9,7 @@
     <% if (locals.user) {%>
       <h1>WELCOME BACK <%= user.username %></h1>
       <a href="/auth/log-out">LOG OUT</a>
-      <form action="/upload-file" method="post" enctype="multipart/form-data">
-        <input type="file" name="uploaded_file" id="uploaded_file">
-        <button type="submit">upload</button>
-        <a href="/myfiles">My Files</a>
-      </form>
+      <a href="/myfiles">My Files</a>
     <% } else { %>
       <a href="/auth/log-in">LOG IN</a>
     <%}%>
