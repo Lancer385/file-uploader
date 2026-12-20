@@ -1,6 +1,10 @@
 <dialog id="folder_modal">
       <button command="close" commandfor="folder_modal">Close</button>
-    <form action="/myfiles/folder/create" method="post">
+    <% if (locals.dest){ %>
+        <form action="/myfiles/folder/<%= dest %>/create" method="post">
+    <% } else { %>
+        <form action="/myfiles/create" method="post">
+    <% } %>
         <label for="folder_name">Folder Name</label>
         <input type="text" name="folder_name", id="folder_name">
         <button type="submit">Create</button>
