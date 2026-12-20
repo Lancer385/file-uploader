@@ -8,6 +8,12 @@
 <body>
     <%- include("partials/buttons") %>
     <%- include("partials/modals", { dest: folder.dest }) %>
+    <% console.log(folder.parentFolder) %>
+    <% if (folder.parentFolder) { %>
+        <a href="/myfiles/folder/<%= folder.parentFolder.dest %>">Back</a>
+    <% } else { %>
+        <a href="/myfiles/">Back</a>
+    <% } %>
     <% if (folder.children && folder.children.length !== 0) { %>
         <%- include("partials/folderList", { folders: folder.children }) %>
     <% } %>
