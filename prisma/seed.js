@@ -1,7 +1,12 @@
-import { prisma } from "../lib/prisma/prisma";
+import { prisma } from "../lib/prisma/prisma.js";
 
 async function main() {
-  // seeding logic goes here
+  await prisma.folder.create({
+    data: {
+      name: "aaaa",
+      user: { connect: { id: 7 } },
+    },
+  });
 }
 
 main()

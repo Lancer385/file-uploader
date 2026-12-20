@@ -26,9 +26,9 @@ model Folder {
   id              Int @id @default(autoincrement())
   dest            String  @unique @default(uuid()) @db.Uuid
   name            String
-  user            User?  @relation(fields: [userId], references: [id])
+  user            User?  @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId          Int?  
-  parentFolder    Folder? @relation("Foldertofolder", fields: [parentId], references: [id])
+  parentFolder    Folder? @relation("Foldertofolder", fields: [parentId], references: [id], onDelete: Cascade)
   children        Folder[] @relation("Foldertofolder")
   parentId        Int?
   createdAt       DateTime @default(now())
