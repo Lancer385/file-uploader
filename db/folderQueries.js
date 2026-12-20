@@ -15,6 +15,7 @@ async function getFolder(user, destnation) {
       dest: destnation,
       userId: user,
     },
+    include: { children: true },
   });
 }
 async function createFolder(name, user, destination) {
