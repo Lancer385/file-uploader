@@ -2,7 +2,7 @@ import { prisma } from "../lib/prisma/prisma.js";
 
 async function getRootFolders(user) {
   return await prisma.folder.findMany({
-    orderBy: { id: "asc" },
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
     where: {
       parentId: null,
       userId: user,
