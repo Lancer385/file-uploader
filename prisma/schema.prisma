@@ -37,10 +37,10 @@ model Folder {
 
 model File {
   id               Int @id @default(autoincrement())
-  dest             String @unique @default(uuid()) @db.Uuid
   name             String
   url              String
   size             Int
+  mime             String
   folder           Folder? @relation(fields: [folderId], references: [id], onDelete: Cascade)
   folderId         Int?
   uploadedAt       DateTime @default(now())
