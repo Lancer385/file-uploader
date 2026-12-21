@@ -3,6 +3,7 @@ import {
   getRootFolders,
   createFolder,
   updateFolderName,
+  deleteFolder,
 } from "../db/folderQueries.js";
 
 async function rootFoldersGet(req, res) {
@@ -47,4 +48,20 @@ async function editFolderPost(req, res) {
     throw new Error(error);
   }
 }
-export { rootFoldersGet, folderGet, createFolderPost, editFolderPost };
+
+async function deleteFolderPost(req, res) {
+  console.log(req);
+  try {
+    await deleteFolder(req.user.id, req.params.dest);
+    return res.sendStatus(204);
+  } catch (error) {
+    throw new Error(error);
+  }
+}
+export {
+  rootFoldersGet,
+  folderGet,
+  createFolderPost,
+  editFolderPost,
+  deleteFolderPost,
+};

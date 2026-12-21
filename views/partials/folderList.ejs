@@ -1,11 +1,15 @@
 <% for (const folder of folders) {%>
-    <a href="/myfiles/folder/<%=folder.dest%>"><span class="folder" id="<%= folder.dest %>"><%= folder.name %></span></a>
-    <button command="show-modal" commandfor="edit-modal" class="update_button" data-dest="<%= folder.dest %>">update</button>
+    <div id="field_<%= folder.dest  %>">
+        <a href="/myfiles/folder/<%= folder.dest %>"><span class="folder" id="<%= folder.dest %>"><%= folder.name %></span></a>
+        <button command="show-modal" commandfor="edit-modal" class="update_btn_folder" data-dest="<%= folder.dest %>">update</button>
+        <button class="delete_btn_folder" data-dest="<%= folder.dest  %>">Delete</button>
+    </div>
 <% } %>
 <script>
-    const buttons  = document.querySelectorAll(".update_button");
+    const updateBtns  = document.querySelectorAll(".update_btn_folder");
     const form   = document.querySelector(".updateForm");
-    buttons.forEach(b => {
+    const delBtns = document.querySelectorAll(".delete_btn_folder");
+    updateBtns.forEach(b => {
         // get the destination of each folder and set the form action to target said folder.
         const updateLink = `/myfiles/folder/${b.dataset.dest}/edit`
         b.addEventListener('click', () => {
@@ -33,5 +37,26 @@
             console.error('Submit failed:', error.message);
             alert(error.message);
         }
+    })
+    delBtns.forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+            confirm('Are you sure you want to delete this folder?');
+            const url = `/myfiles/folder/${btn.dataset.dest}/delete`;
+            const data = Object.fromEntries(new FormData(form));
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                });
+                if (!response.ok) {
+                    throw new Error(result.message || 'Something went wrong');
+                }
+                document.getElementById(`field_${btn.dataset.dest}`).remove();
+
+            } catch (error) {
+                console.error('Submit failed:', error.message);
+                alert(error.message);
+            }
+        })
     })
 </script>
