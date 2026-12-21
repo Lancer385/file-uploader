@@ -30,6 +30,18 @@ model Folder {
   userId          Int?  
   parentFolder    Folder? @relation("Foldertofolder", fields: [parentId], references: [id], onDelete: Cascade)
   children        Folder[] @relation("Foldertofolder")
+  files           File[]
   parentId        Int?
   createdAt       DateTime @default(now())
+}
+
+model File {
+  id               Int @id @default(autoincrement())
+  dest             String @unique @default(uuid()) @db.Uuid
+  name             String
+  url              String
+  size             Int
+  folder           Folder? @relation(fields: [folderId], references: [id], onDelete: Cascade)
+  folderId         Int?
+  uploadedAt       DateTime @default(now())
 }
