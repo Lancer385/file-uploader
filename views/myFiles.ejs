@@ -6,13 +6,17 @@
     <title>My Files</title>
 </head>
 <body>
-    <%- include("partials/buttons") %>
-    <%- include("partials/modals") %>
-    <% if (locals.folders) {%>
-        <%- include("partials/folderList", { folders: folders }) %>
-    <% } %>
-    <% if (locals.files) {%>
-        <%- include("partials/fileList", { files: files }) %>
-    <% } %>
+    <%- include("partials/header", { username: user.username }) %>
+    <main>
+        <%- include("partials/buttons") %>
+        <%- include("partials/modals") %>
+        <% if (locals.folders) {%>
+            <%- include("partials/folderList", { folders: folders }) %>
+        <% } %>
+        <% if (locals.files) {%>
+            <%- include("partials/fileList", { files: files }) %>
+        <% } %>
+    </main>
+    <%- include("partials/footer") %>
 </body>
 </html>

@@ -6,19 +6,24 @@
     <title><%= folder.name %></title>
 </head>
 <body>
-    <%- include("partials/buttons") %>
-    <%- include("partials/modals", { dest: folder.dest }) %>
-    <% console.log(folder.parentFolder) %>
-    <% if (folder.parentFolder) { %>
-        <a href="/myfiles/folder/<%= folder.parentFolder.dest %>">Back</a>
-    <% } else { %>
-        <a href="/myfiles/">Back</a>
-    <% } %>
-    <% if (folder.children && folder.children.length !== 0) { %>
-        <%- include("partials/folderList", { folders: folder.children }) %>
-    <% } %>
-    <% if (folder.files && folder.files.length !== 0) { %>
-        <%- include("partials/filesList", { folders: folder.files }) %>
-    <% } %>
+    <%- include("partials/header", { username: user.username }) %>
+    <main>
+        <div class="container">
+            <%- include("partials/buttons") %>
+            <%- include("partials/modals", { dest: folder.dest }) %>
+            <% console.log(folder.parentFolder) %>
+            <% if (folder.parentFolder) { %>
+                <a href="/myfiles/folder/<%= folder.parentFolder.dest %>">Back</a>
+            <% } else { %>
+                <a href="/myfiles/">Back</a>
+            <% } %>
+            <% if (folder.children && folder.children.length !== 0) { %>
+                <%- include("partials/folderList", { folders: folder.children }) %>
+            <% } %>
+            <% if (folder.files && folder.files.length !== 0) { %>
+                <%- include("partials/filesList", { folders: folder.files }) %>
+            <% } %>
+        </div>
+    </main>
 </body>
 </html>

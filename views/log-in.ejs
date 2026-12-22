@@ -6,20 +6,29 @@
     <title>Log In</title>
 </head>
 <body>
-    <h1>please log in</h1>
-    <form action="/auth/log-in" method="POST">
-        <label for="username">Username</label>
-        <input id="username" name="username" placeholder="username" type="text" />
-        <label for="password">Password</label>
-        <input id="password" name="password" type="password" />
-        <button type="submit">Log In</button>
-        <% if (locals.errorMessage) { %>
-            <p><%= errorMessage[0] %></p>
-        <%}%>
-        <% if (locals.errors) { %>
-        <%- include("partials/errors", { errors: errors }) %>
-        <% }%>
-    </form>
-    <a href="/auth/sign-up">sign up here</a>
+    <%- include("partials/header", { username: user.username }) %>
+    <main>
+        <div class="container">
+            <h2>Please Log In</h2>
+            <form action="/auth/log-in" method="POST">
+                <label for="username">Username</label>
+                <input id="username" name="username" placeholder="username" type="text" />
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" />
+                <button type="submit">Log In</button>
+                <% if (locals.errorMessage) { %>
+                    <p><%= errorMessage[0] %></p>
+                <%}%>
+                <% if (locals.errors) { %>
+                <%- include("partials/errors", { errors: errors }) %>
+                <% }%>
+            </form>
+            <div class="signup">
+                <span>Don't have an account?</span>
+                <a href="/auth/sign-up"><span>sign up here</span></a>
+            </div>
+        </div>
+    </main>
+    <%- include("partials/footer")%>
 </body>
 </html>

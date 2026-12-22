@@ -5,14 +5,13 @@
   <title>Home</title>
 </head>
 <body>
-  <div class="user">
     <% if (locals.user) {%>
-      <h1>WELCOME BACK <%= user.username %></h1>
-      <a href="/auth/log-out">LOG OUT</a>
-      <a href="/myfiles">My Files</a>
+      <%- include("partials/header", { username: user.username }) %>
+      <main><a href="/myfiles"><span>My Files</span></a></main>
     <% } else { %>
-      <a href="/auth/log-in">LOG IN</a>
-    <%}%>
-  </div>
+      <%- include("partials/header") %>
+      <main>Log in to start saving your files!</main>
+    <% } %>
+    <%- include("partials/footer") %>
 </body>
 </html>

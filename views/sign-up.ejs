@@ -5,21 +5,27 @@
   <title>Sign Up</title>
 </head>
 <body>
-  <h1>Sign Up</h1>
-  <form action="/auth/sign-up" method="POST" onsubmit="return validatePasswords()">
-    <label for="username">Username</label>
-    <input id="username" name="username" placeholder="username" type="text" required/>
-    <label for="password">Password</label>
-    <input id="password" name="password" type="password" required/>
-    <label for="confirmPassword">Confirm Password</label>
-    <input id="confirmPassword" name="confirmPassword" type="password" required/>
-    <div id="errorMsg" style="color: red; margin: 8px 0;">
+  <%- include("partials/header") %>
+  <main>
+    <div class="container">
+      <h2>Sign Up</h2>
+      <form action="/auth/sign-up" method="POST" onsubmit="return validatePasswords()">
+        <label for="username">Username</label>
+        <input id="username" name="username" placeholder="username" type="text" required/>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required/>
+        <label for="confirmPassword">Confirm Password</label>
+        <input id="confirmPassword" name="confirmPassword" type="password" required/>
+        <div id="errorMsg" style="color: red; margin: 8px 0;">
+        </div>
+        <button type="submit">Sign Up</button>
+        <% if (locals.errors) { %>
+          <%- include("partials/errors", { errors: errors }) %>
+        <% }%>
+      </form>
     </div>
-    <button type="submit">Sign Up</button>
-    <% if (locals.errors) { %>
-      <%- include("partials/errors", { errors: errors }) %>
-    <% }%>
-  </form>
+  </main>
+   <%- include("partials/footer")%>
 </body>
 
 <script>
