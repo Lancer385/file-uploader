@@ -16,7 +16,11 @@ async function getFolder(user, destnation) {
       dest: destnation,
       userId: user,
     },
-    include: { children: true, parentFolder: { select: { dest: true } } },
+    include: {
+      children: true,
+      files: true,
+      parentFolder: { select: { dest: true } },
+    },
   });
 }
 async function createFolder(name, user, destination) {
@@ -48,6 +52,20 @@ async function deleteFolder(user, destination) {
     where: { dest: destination, userId: user },
   });
 }
+
+async function uploadFile(info, user, destination) {
+  return await prisma.file.create({
+    data: {
+      name: info.name,
+      mime: info.mime,
+      size: info.size,
+      url: info.url,
+      user: { connect: { id: user } },
+      folder: destination ? { connect: { dest: destination } } : undefined,
+    },
+  });
+}
+
 export {
   getRootFolders,
   getFolder,
