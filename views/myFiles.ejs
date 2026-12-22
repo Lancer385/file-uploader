@@ -11,11 +11,11 @@
 <body>
     <%- include("partials/header", { username: user.username }) %>
     <main>
-        <div class="container">
-            <div class="control">
+        <section class="container">
+            <header class="section_heading">
                 <h2>My Files</h2>
                 <%- include("partials/buttons") %>
-            </div>
+            </header>
             <%- include("partials/modals") %>
             <% if (locals.folders) {%>
                 <%- include("partials/folderList", { folders: folders }) %>
@@ -23,7 +23,7 @@
             <% if (locals.files) {%>
                 <%- include("partials/fileList", { files: files }) %>
             <% } %>
-        </div>
+        </section>
     </main>
     <%- include("partials/footer") %>
 </body>

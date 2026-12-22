@@ -11,11 +11,11 @@
 <body>
     <%- include("partials/header", { username: user.username }) %>
     <main>
-        <div class="container">
-            <div class="control">
+        <section class="container">
+            <header class="section_heading">
                 <h2><%= folder.name %></h2>
                 <%- include("partials/buttons") %>
-            </div>
+            </header>
             <%- include("partials/modals", { dest: folder.dest }) %>
             <% if (folder.parentFolder) { %>
                 <a href="/myfiles/folder/<%= folder.parentFolder.dest %>">Back</a>
@@ -28,7 +28,7 @@
             <% if (folder.files && folder.files.length !== 0) { %>
                 <%- include("partials/filesList", { folders: folder.files }) %>
             <% } %>
-        </div>
+        </section>
     </main>
 </body>
 </html>

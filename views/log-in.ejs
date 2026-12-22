@@ -11,8 +11,10 @@
 <body>
     <%- include("partials/header") %>
     <main>
-        <div class="container">
-            <h2>Please Log In</h2>
+        <section class="container">
+            <header class="section_heading">
+                <h2>Please Log In</h2>
+            </header>
             <form action="/auth/log-in" method="POST">
                 <label for="username">Username</label>
                 <input id="username" name="username" placeholder="username" type="text" />
@@ -30,7 +32,7 @@
                 <span>Don't have an account?</span>
                 <a href="/auth/sign-up"><span>sign up here</span></a>
             </div>
-        </div>
+        </section>
     </main>
     <%- include("partials/footer")%>
 </body>

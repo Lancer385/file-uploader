@@ -11,8 +11,10 @@
 <body>
   <%- include("partials/header") %>
   <main>
-    <div class="container">
-      <h2>Sign Up</h2>
+    <section class="container">
+      <header class="section_heading">
+        <h2>Sign Up</h2>
+      </header>
       <form action="/auth/sign-up" method="POST" onsubmit="return validatePasswords()">
         <label for="username">Username</label>
         <input id="username" name="username" placeholder="username" type="text" required/>

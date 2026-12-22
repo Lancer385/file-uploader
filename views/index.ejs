@@ -11,7 +11,11 @@
 <body>
     <% if (locals.user) {%>
       <%- include("partials/header", { username: user.username }) %>
-      <main><a href="/myfiles"><span>My Files</span></a></main>
+      <main>
+        <section class="container">
+          <a href="/myfiles"><span>My Files</span></a>
+        </section>
+      </main>
     <% } else { %>
       <%- include("partials/header") %>
       <main>Log in to start saving your files!</main>
