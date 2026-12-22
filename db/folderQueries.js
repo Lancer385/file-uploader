@@ -66,10 +66,17 @@ async function uploadFile(info, user, destination) {
   });
 }
 
+async function lookupFile(url, user) {
+  return await prisma.file.findUnique({
+    where: { url: url, userId: user },
+  });
+}
 export {
   getRootFolders,
   getFolder,
   createFolder,
   updateFolderName,
   deleteFolder,
+  uploadFile,
+  lookupFile,
 };
