@@ -17,5 +17,8 @@
     <% if (folder.children && folder.children.length !== 0) { %>
         <%- include("partials/folderList", { folders: folder.children }) %>
     <% } %>
+    <% if (folder.files && folder.files.length !== 0) { %>
+        <%- include("partials/filesList", { folders: folder.files }) %>
+    <% } %>
 </body>
 </html>

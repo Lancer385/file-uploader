@@ -11,5 +11,8 @@
     <% if (locals.folders) {%>
         <%- include("partials/folderList", { folders: folders }) %>
     <% } %>
+    <% if (locals.files) {%>
+        <%- include("partials/fileList", { files: files }) %>
+    <% } %>
 </body>
 </html>
