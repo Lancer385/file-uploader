@@ -4,6 +4,7 @@ import {
   editFolderPost,
   folderGet,
   rootFoldersGet,
+  uploadPost,
 } from "../controllers/folderController.js";
 import { Router } from "express";
 
@@ -15,4 +16,10 @@ folderRouter.post("/create", createFolderPost);
 folderRouter.post("/folder/:dest/create", createFolderPost);
 folderRouter.post("/folder/:dest/edit", editFolderPost);
 folderRouter.post("/folder/:dest/delete", deleteFolderPost);
+folderRouter.post("/upload-file", upload.single("uploaded_file"), uploadPost);
+folderRouter.post(
+  "/folder/:dest/upload",
+  upload.single("uploaded_file"),
+  uploadPost,
+);
 export default folderRouter;

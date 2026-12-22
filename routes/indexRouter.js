@@ -1,9 +1,8 @@
 import { Router } from "express";
-import { indexGet, uploadedPost } from "../controllers/indexController.js";
-import { upload } from "../middlewares/multer.js";
+import { indexGet } from "../controllers/indexController.js";
 
 const indexRouter = Router();
 
 indexRouter.get("/", indexGet);
-indexRouter.post("/upload-file", upload.single("uploaded_file"), uploadedPost);
+
 export default indexRouter;
