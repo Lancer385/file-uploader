@@ -20,11 +20,14 @@
     </form>
 </dialog>
 
-
 <dialog id="file_modal">
     <button command="close" commandfor="file_modal">Close</button>
-    <form action="/upload-file" method="post" enctype="multipart/form-data">
-        <input type="file" name="uploaded_file" id="uploaded_file">
-        <button type="submit">upload</button>
-    </form>
+    <% if (locals.dest){ %>
+        <form action="/myfiles/<% dest %>/upload-file" method="post" enctype="multipart/form-data">
+    <% } else { %>
+        <form action="/myfiles/upload-file" method="post" enctype="multipart/form-data">
+    <% } %>
+            <input type="file" name="uploaded_file" id="uploaded_file">
+            <button type="submit">upload</button>
+        </form>
 </dialog>
