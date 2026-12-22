@@ -18,12 +18,12 @@ async function rootFolderFilesGet(req, res) {
     getRootFolders(req.user.id),
     getRootfiles(req.user.id),
   ]);
-  res.render("myFiles", { folders: folders, files: files });
+  res.render("myFiles", { user: req.user, folders: folders, files: files });
 }
 
 async function folderGet(req, res) {
   const folder = await getFolder(req.user.id, req.params.dest);
-  res.render("folder", { folder: folder });
+  res.render("folder", { user: req.user, folder: folder });
 }
 
 async function createFolderPost(req, res) {

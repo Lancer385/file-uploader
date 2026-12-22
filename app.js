@@ -34,7 +34,7 @@ app.set("views", viewsPath);
 app.set("view engine", "ejs");
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
-app.use(express.static("public"));
+app.use(express.static(assetsPath));
 app.use(session(sessionConfigs));
 app.use(passport.session());
 
@@ -48,21 +48,13 @@ app.use((req, res) => {
 });
 /* eslint-disable-next-line no-unused-vars */
 app.use((err, req, res, next) => {
-  if (err.code === "42P01") {
-    res.status(500).render("error", {
-      error: {
-        code: 500,
-        msg: "Failed to Connect to or find the database",
-      },
-    });
-  } else {
-    res.status(err.statusCode || 500).render("error", {
-      error: {
-        code: err.statusCode,
-        msg: err.message,
-      },
-    });
-  }
+  const code = err.statusCode || 500;
+  res.status(code).render("error", {
+    error: {
+      code,
+      msg: err.message,
+    },
+  });
 });
 
 app.listen(PORT, () => {
