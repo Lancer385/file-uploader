@@ -4,5 +4,5 @@ const supabase = createClient(
   process.env.SUPABASE_URL,
   process.env.SUPABASE_SECRET_KEY,
 );
-
-export default supabase;
+const BUCKET = process.env.BUCKET_NAME;
+export { supabase, BUCKET };
