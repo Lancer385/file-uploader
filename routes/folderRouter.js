@@ -7,6 +7,7 @@ import {
   uploadPost,
 } from "../controllers/folderController.js";
 import { Router } from "express";
+import { upload } from "../middlewares/multer.js";
 
 const folderRouter = Router();
 
