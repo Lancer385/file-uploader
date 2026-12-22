@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
     <link rel="stylesheet" href="/styles/style.css">
     <title><%= folder.name %></title>
 </head>
@@ -10,9 +12,11 @@
     <%- include("partials/header", { username: user.username }) %>
     <main>
         <div class="container">
-            <%- include("partials/buttons") %>
+            <div class="control">
+                <h2><%= folder.name %></h2>
+                <%- include("partials/buttons") %>
+            </div>
             <%- include("partials/modals", { dest: folder.dest }) %>
-            <% console.log(folder.parentFolder) %>
             <% if (folder.parentFolder) { %>
                 <a href="/myfiles/folder/<%= folder.parentFolder.dest %>">Back</a>
             <% } else { %>
