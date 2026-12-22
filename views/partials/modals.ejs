@@ -7,7 +7,7 @@
     <% } %>
         <label for="folder_name">Folder Name</label>
         <input type="text" name="folder_name", id="folder_name">
-        <button type="submit">Create</button>
+        <button type="submit" id="submit_btn_create">Create</button>
     </form>
 </dialog>
 
@@ -16,18 +16,27 @@
     <form action="" method="post" class="updateForm">
         <label for="folder_name">Folder Name</label>
         <input type="text" name="folder_name", id="folder_name">
-        <button type="submit">Update</button>
+        <button type="submit" id="submit_btn_update">Update</button>
     </form>
 </dialog>
 
 <dialog id="file_modal">
     <button command="close" commandfor="file_modal">Close</button>
     <% if (locals.dest){ %>
-        <form action="/myfiles/<% dest %>/upload-file" method="post" enctype="multipart/form-data">
+        <form id="file_form" action="/myfiles/<% dest %>/upload-file" method="post" enctype="multipart/form-data">
     <% } else { %>
-        <form action="/myfiles/upload-file" method="post" enctype="multipart/form-data">
+        <form id="file_form" action="/myfiles/upload-file" method="post" enctype="multipart/form-data">
     <% } %>
             <input type="file" name="uploaded_file" id="uploaded_file">
-            <button type="submit">upload</button>
+            <button type="submit" id="submit_btn_upload">upload</button>
         </form>
 </dialog>
+
+<script>
+    const fileForm = document.querySelector("#file_form")
+    const uploadBtn = document.querySelector("#submit_btn_upload");
+    fileForm.addEventListener("submit", () => {
+        uploadBtn.disabled = true;
+        uploadBtn.textContent = 'uploading...'
+    })
+</script>
