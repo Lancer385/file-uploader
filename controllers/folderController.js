@@ -7,14 +7,18 @@ import {
   deleteFolder,
   uploadFile,
   lookupFile,
+  getRootfiles,
 } from "../db/folderQueries.js";
 import { fileTypeFromBuffer } from "file-type";
 import { supabase, BUCKET } from "../utils/supabase.js";
 import CustomError from "../utils/customError.js";
 
-async function rootFoldersGet(req, res) {
-  const folders = await getRootFolders(req.user.id);
-  res.render("myFiles", { folders: folders });
+async function rootFolderFilesGet(req, res) {
+  const [folders, files] = await Promise.all([
+    getRootFolders(req.user.id),
+    getRootfiles(req.user.id),
+  ]);
+  res.render("myFiles", { folders: folders, files: files });
 }
 
 async function folderGet(req, res) {
@@ -97,7 +101,7 @@ async function uploadPost(req, res) {
 }
 
 export {
-  rootFoldersGet,
+  rootFolderFilesGet,
   folderGet,
   createFolderPost,
   editFolderPost,

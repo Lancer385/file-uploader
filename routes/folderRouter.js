@@ -3,7 +3,7 @@ import {
   deleteFolderPost,
   editFolderPost,
   folderGet,
-  rootFoldersGet,
+  rootFolderFilesGet,
   uploadPost,
 } from "../controllers/folderController.js";
 import { Router } from "express";
@@ -11,7 +11,7 @@ import { upload } from "../middlewares/multer.js";
 
 const folderRouter = Router();
 
-folderRouter.get("/", rootFoldersGet);
+folderRouter.get("/", rootFolderFilesGet);
 folderRouter.get("/folder/:dest", folderGet);
 folderRouter.post("/create", createFolderPost);
 folderRouter.post("/folder/:dest/create", createFolderPost);

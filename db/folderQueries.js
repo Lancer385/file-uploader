@@ -10,6 +10,16 @@ async function getRootFolders(user) {
   });
 }
 
+async function getRootfiles(user) {
+  return await prisma.file.findMany({
+    orderBy: [{ uploadedAt: "desc" }, { id: "desc" }],
+    where: {
+      folderId: null,
+      userId: user,
+    },
+  });
+}
+
 async function getFolder(user, destnation) {
   return await prisma.folder.findUnique({
     where: {
@@ -73,6 +83,7 @@ async function lookupFile(url, user) {
 }
 export {
   getRootFolders,
+  getRootfiles,
   getFolder,
   createFolder,
   updateFolderName,
