@@ -1,8 +1,10 @@
 <header>
     <h1>File Uploader</h1>
     <% if (locals.username) { %>
-        <span><%= username %> </span>
-        <nav><a href="/auth/log-out">Logout</a></nav>
+        <div style="display: flex; gap: 10px;">
+            <span><%= username %></span>
+            <nav><a href="/auth/log-out">Logout</a></nav>
+        </div>
     <% } else { %>
         <nav><a href="/auth/log-in">Log-in</a></nav>
     <% } %>

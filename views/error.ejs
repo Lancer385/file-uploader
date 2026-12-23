@@ -12,9 +12,9 @@
             <h1><%= error.code %></h1>
             <p><%= error.msg  %></p>
             <% if (error.code === 401) {%>
-                <a href="/auth/log-in"><span>Go to login page</span></a>
+                <a href="/auth/log-in">Go to login page</a>
             <% } else { %>
-                <a href="/"><span>Go to main page</span></a>
+                <a href="/">Go to main page</a>
             <% } %>
         </div>
     <% } %>

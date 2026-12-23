@@ -24,7 +24,7 @@
         <input id="confirmPassword" name="confirmPassword" type="password" required/>
         <div id="errorMsg" style="color: red; margin: 8px 0;">
         </div>
-        <button type="submit">Sign Up</button>
+        <button class="button-submit" type="submit">Sign Up</button>
         <% if (locals.errors) { %>
           <%- include("partials/errors", { errors: errors }) %>
         <% }%>

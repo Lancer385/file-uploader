@@ -20,7 +20,7 @@
                 <input id="username" name="username" placeholder="username" type="text" />
                 <label for="password">Password</label>
                 <input id="password" name="password" type="password" />
-                <button type="submit">Log In</button>
+                <button class="button-submit" type="submit">Log In</button>
                 <% if (locals.errorMessage) { %>
                     <p><%= errorMessage[0] %></p>
                 <%}%>
@@ -30,7 +30,7 @@
             </form>
             <div class="signup">
                 <span>Don't have an account?</span>
-                <a href="/auth/sign-up"><span>sign up here</span></a>
+                <a href="/auth/sign-up">Sign up here</a>
             </div>
         </section>
     </main>
