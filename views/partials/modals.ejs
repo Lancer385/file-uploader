@@ -1,5 +1,9 @@
 <dialog id="folder_modal">
-      <button command="close" commandfor="folder_modal">Close</button>
+      <button type="button" class="icon-btn" command="close" commandfor="folder_modal">
+            <svg class="control-icon" width="28" height="28" aria-hidden="true">
+                <use href="/icons/x.svg#lucide-x"></use>
+            </svg>
+      </button>
     <% if (locals.dest){ %>
         <form action="/myfiles/folder/<%= dest %>/create" method="post">
     <% } else { %>
@@ -7,28 +11,36 @@
     <% } %>
         <label for="folder_name">Folder Name</label>
         <input type="text" name="folder_name", id="folder_name">
-        <button type="submit" id="submit_btn_create">Create</button>
+        <button  class="button-submit" type="submit" id="submit_btn_create">Create</button>
     </form>
 </dialog>
 
 <dialog id="edit-modal">
-      <button command="close" commandfor="edit-modal">Close</button>
+      <button type="button" class="icon-btn" command="close" commandfor="edit-modal">
+            <svg class="control-icon" width="28" height="28" aria-hidden="true">
+                <use href="/icons/x.svg#lucide-x"></use>
+            </svg>
+      </button>
     <form action="" method="post" class="updateForm">
         <label for="folder_name">Folder Name</label>
         <input type="text" name="folder_name", id="folder_name">
-        <button type="submit" id="submit_btn_update">Update</button>
+        <button  class="button-submit" type="submit" id="submit_btn_update">Update</button>
     </form>
 </dialog>
 
 <dialog id="file_modal">
-    <button command="close" commandfor="file_modal">Close</button>
+      <button type="button" class="icon-btn" command="close" commandfor="file_modal">
+            <svg class="control-icon" width="28" height="28" aria-hidden="true">
+                <use href="/icons/x.svg#lucide-x"></use>
+            </svg>
+      </button>
     <% if (locals.dest){ %>
         <form id="file_form" action="/myfiles/<% dest %>/upload-file" method="post" enctype="multipart/form-data">
     <% } else { %>
         <form id="file_form" action="/myfiles/upload-file" method="post" enctype="multipart/form-data">
     <% } %>
             <input type="file" name="uploaded_file" id="uploaded_file">
-            <button type="submit" id="submit_btn_upload">upload</button>
+            <button  class="button-submit" type="submit" id="submit_btn_upload">upload</button>
         </form>
 </dialog>
 

@@ -12,9 +12,7 @@
     <% if (locals.user) {%>
       <%- include("partials/header", { username: user.username }) %>
       <main>
-        <section class="container">
-          <a href="/myfiles">My Files</a>
-        </section>
+          <a href="/myfiles" style="font-size: 24px; font-weight: bolder;">My Files</a>
       </main>
     <% } else { %>
       <%- include("partials/header") %>
