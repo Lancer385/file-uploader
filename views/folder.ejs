@@ -14,21 +14,19 @@
         <section class="container">
             <header class="section_heading">
                 <h2><%= folder.name %></h2>
-                <%- include("partials/buttons") %>
+                <%- include("partials/buttons", {parentFolder: folder.parentFolder}) %>
             </header>
-            <%- include("partials/modals", { dest: folder.dest }) %>
-            <% if (folder.parentFolder) { %>
-                <a href="/myfiles/folder/<%= folder.parentFolder.dest %>">Back</a>
-            <% } else { %>
-                <a href="/myfiles/">Back</a>
-            <% } %>
-            <% if (folder.children && folder.children.length !== 0) { %>
-                <%- include("partials/folderList", { folders: folder.children }) %>
-            <% } %>
-            <% if (folder.files && folder.files.length !== 0) { %>
-                <%- include("partials/filesList", { folders: folder.files }) %>
-            <% } %>
+            <div class="list">
+                <%- include("partials/modals", { dest: folder.dest }) %>
+                <% if (folder.children && folder.children.length !== 0) { %>
+                    <%- include("partials/folderList", { folders: folder.children }) %>
+                <% } %>
+                <% if (folder.files && folder.files.length !== 0) { %>
+                    <%- include("partials/filesList", { folders: folder.files }) %>
+                <% } %>
+            </div>
         </section>
     </main>
+    <%- include("partials/footer") %>
 </body>
 </html>

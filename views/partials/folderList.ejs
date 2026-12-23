@@ -1,5 +1,5 @@
 <% for (const folder of folders) {%>
-    <div id="field_<%= folder.dest  %>">
+    <div id="field_<%= folder.dest  %>" class="folderlist">
         <a href="/myfiles/folder/<%= folder.dest %>"><span class="folder" id="<%= folder.dest %>"><%= folder.name %></span></a>
         <button command="show-modal" commandfor="edit-modal" class="update_btn_folder" data-dest="<%= folder.dest %>">update</button>
         <button class="delete_btn_folder" data-dest="<%= folder.dest  %>">Delete</button>

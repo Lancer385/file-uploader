@@ -1,4 +1,26 @@
-<div class="buttons">
-    <button command="show-modal" commandfor="folder_modal">Create Folder</button>
-    <button command="show-modal" commandfor="file_modal">Upload File</button>
+<div class="nav-btns">
+    <% if (locals.parentFolder) { %>
+        <a href="/myfiles/folder/<%= parentFolder.dest %>">
+        <svg class="control-icon" width="28" height="28" aria-hidden="true">
+            <use href="/icons/arrow-left.svg#lucide-arrow-left"></use>
+        </svg>
+        </a>
+    <% } else { %>
+        <a href="/myfiles/">
+            <svg class="control-icon" width="28" height="28" aria-hidden="true">
+                <use href="/icons/arrow-left.svg#lucide-arrow-left"></use>
+            </svg>
+        </a>
+    <% } %>
+    <button type="button" class="icon-btn" command="show-modal" commandfor="folder_modal"> 
+        <svg class="control-icon" width="28" height="28" aria-hidden="true">
+            <use href="/icons/folder-plus.svg#lucide-folder-plus"></use>
+        </svg>
+    </button>
+    <button type="button" class="icon-btn" command="show-modal" commandfor="file_modal">
+        <svg class="control-icon" width="26" height="26" aria-hidden="true">
+            <use href="/icons/file-up.svg#lucide-file-up"></use>
+        </svg>
+    </button>
+
 </div>

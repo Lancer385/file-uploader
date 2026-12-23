@@ -22,13 +22,13 @@
                 <input id="password" name="password" type="password" />
                 <button class="button-submit" type="submit">Log In</button>
                 <% if (locals.errorMessage) { %>
-                    <p><%= errorMessage[0] %></p>
+                    <span style="color: red; margin: 8px 0; text-align: center;"><%= errorMessage[0] %></span>
                 <%}%>
                 <% if (locals.errors) { %>
                 <%- include("partials/errors", { errors: errors }) %>
                 <% }%>
             </form>
-            <div class="signup">
+            <div class="signup" style="text-align: center;">
                 <span>Don't have an account?</span>
                 <a href="/auth/sign-up">Sign up here</a>
             </div>
