@@ -163,12 +163,14 @@ h1 {
   justify-content: space-between;
 }
 .folderlist, .filelist {
+  align-items: center;
+  flex-direction: column;
   background-color: rgb(235, 233, 176);
   border-bottom: black 1px solid;
 }
 
-.folder-date, .file-date{
-     align-self: center;
+.folder-date, .file-date, .file-size{
+     align-self: flex-end;
      font-size: .8em;
      color: color-mix(in oklab, var(--text), transparent 40%);
 }
@@ -253,6 +255,9 @@ input:is([type="text"], [type="password"], [type="file"]) {
   .container {
     overflow: hidden;
     width: 450px;
+  }
+  .folderlist, .filelist {
+    flex-direction: row;
   }
   .button-submit {
     font-size: 1.125rem;

@@ -5,6 +5,7 @@
                 <use href="/icons/file.svg#lucide-file"></use>
             </svg>
             <a href="#"><span class="folder" id="<%= file.id %>"><%= file.name %></span></a>
+            <span class="file-size"><%= file.sizeFormatted %></span>
         </div>
         <div class="file-control">
             <span class="file-date"><%= file.uploadedAtFormatted %></span>
