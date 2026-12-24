@@ -24,11 +24,11 @@ async function folderGet(req, res) {
   try {
     const folder = await getFolder(req.user.id, req.params.dest);
     if (!folder) {
-      throw new CustomError("Folder Not Found", 404);
+      throw new CustomError("Folder Either Not Found or Private", 404);
     }
     res.render("folder", { user: req.user, folder: folder });
   } catch (error) {
-    throw new CustomError("Folder Not Found", 404);
+    throw new CustomError("Folder Either Not Found or Private", 404);
   }
 }
 
@@ -105,6 +105,29 @@ async function uploadPost(req, res) {
     throw new CustomError(`Upload Failed`, 500);
   }
 }
+
+async function downloadGet(req, res) {
+  const downloadPath = req.params.url.join("/");
+  try {
+    const file = await lookupFile(downloadPath, req.user.id);
+    if (!file) {
+      throw new CustomError("File Either Not Found or Private", 404);
+    }
+    let { data, error } = await supabase.storage
+      .from(BUCKET)
+      .download(downloadPath);
+    if (error) {
+      console.log(error);
+      throw new CustomError("Download Failed", 500);
+    }
+    res.attachment(file.name);
+    res.type(file.mime);
+    const buffer = Buffer.from(await data.arrayBuffer());
+    res.send(buffer);
+  } catch (error) {
+    throw new CustomError("File Either Not Found or Private", 404);
+  }
+}
 export {
   rootFolderFilesGet,
   folderGet,
@@ -112,4 +135,5 @@ export {
   editFolderPost,
   deleteFolderPost,
   uploadPost,
+  downloadGet,
 };

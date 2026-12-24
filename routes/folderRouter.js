@@ -1,6 +1,7 @@
 import {
   createFolderPost,
   deleteFolderPost,
+  downloadGet,
   editFolderPost,
   folderGet,
   rootFolderFilesGet,
@@ -38,4 +39,6 @@ folderRouter.post(
   upload.single("uploaded_file"),
   uploadPost,
 );
+
+folderRouter.get("/file/download/*url", checkAuthentication, downloadGet);
 export default folderRouter;
