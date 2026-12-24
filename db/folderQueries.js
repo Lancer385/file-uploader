@@ -81,6 +81,12 @@ async function lookupFile(url, user) {
     where: { url: url, userId: user },
   });
 }
+
+async function deleteFile(url, user) {
+  return await prisma.file.delete({
+    where: { url: url, userId: user },
+  });
+}
 export {
   getRootFolders,
   getRootfiles,
@@ -90,4 +96,5 @@ export {
   deleteFolder,
   uploadFile,
   lookupFile,
+  deleteFile,
 };

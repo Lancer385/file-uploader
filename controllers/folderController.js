@@ -8,6 +8,7 @@ import {
   uploadFile,
   lookupFile,
   getRootfiles,
+  deleteFile,
 } from "../db/folderQueries.js";
 import { fileTypeFromBuffer } from "file-type";
 import { supabase, BUCKET } from "../utils/supabase.js";
@@ -128,6 +129,20 @@ async function downloadGet(req, res) {
     throw new CustomError("File Either Not Found or Private", 404);
   }
 }
+
+async function deleteFilePost(req, res) {
+  console.log(req.params.url);
+  const path = req.params.url.join("/");
+  const { error } = await supabase.storage.from(BUCKET).remove([path]);
+  if (error) {
+    res.status(500).json({ message: "Unexpected Error Occured" });
+  }
+  const result = await deleteFile(path, req.user.id);
+  if (!result) {
+    res.status(404).json({ message: "File not found" });
+  }
+  return res.sendStatus(204);
+}
 export {
   rootFolderFilesGet,
   folderGet,
@@ -136,4 +151,5 @@ export {
   deleteFolderPost,
   uploadPost,
   downloadGet,
+  deleteFilePost,
 };
