@@ -10,7 +10,7 @@
         <form action="/myfiles/create" method="post">
     <% } %>
         <label for="folder_name">Folder Name</label>
-        <input type="text" name="folder_name", id="folder_name">
+        <input type="text" name="folder_name", id="folder_name" required>
         <button  class="button-submit" type="submit" id="submit_btn_create">Create</button>
     </form>
 </dialog>
@@ -23,7 +23,7 @@
       </button>
     <form action="" method="post" class="updateForm">
         <label for="folder_name">Folder Name</label>
-        <input type="text" name="folder_name", id="folder_name">
+        <input type="text" name="folder_name", id="folder_name" required>
         <button  class="button-submit" type="submit" id="submit_btn_update">Update</button>
     </form>
 </dialog>
@@ -39,7 +39,7 @@
     <% } else { %>
         <form id="file_form" action="/myfiles/upload-file" method="post" enctype="multipart/form-data">
     <% } %>
-            <input type="file" name="uploaded_file" id="uploaded_file">
+            <input type="file" name="uploaded_file" id="uploaded_file" required>
             <button  class="button-submit" type="submit" id="submit_btn_upload">upload</button>
         </form>
 </dialog>

@@ -1,14 +1,30 @@
 <% for (const folder of folders) {%>
     <div id="field_<%= folder.dest  %>" class="folderlist">
-        <a href="/myfiles/folder/<%= folder.dest %>"><span class="folder" id="<%= folder.dest %>"><%= folder.name %></span></a>
-        <button command="show-modal" commandfor="edit-modal" class="update_btn_folder" data-dest="<%= folder.dest %>">update</button>
-        <button class="delete_btn_folder" data-dest="<%= folder.dest  %>">Delete</button>
+        <div class="folder-info">
+            <svg class="file-icon" width="20" height="20" aria-hidden="true">
+                <use href="/icons/folder.svg#lucide-folder"></use>
+            </svg>
+            <a href="/myfiles/folder/<%= folder.dest %>"><span class="folder" id="<%= folder.dest %>"><%= folder.name %></span></a>
+        </div>
+        <div class="folder-control">
+            <span class="folder-date"><%= folder.createdAtFormatted %></span>
+            <button type="button" class="icon-btn" command="show-modal" commandfor="edit-modal" id="update_btn_folder" data-dest="<%= folder.dest %>">
+            <svg class="control-icon" width="20" height="20" aria-hidden="true">
+                <use href="/icons/folder-pen.svg#lucide-folder-pen"></use>
+            </svg>
+            </button>
+            <button type="button" class="icon-btn" id="delete_btn_folder" data-dest="<%= folder.dest  %>">
+            <svg class="control-icon" width="20" height="20" aria-hidden="true">
+                <use href="/icons/trash.svg#lucide-trash"></use>
+            </svg>
+            </button>
+        </div>
     </div>
 <% } %>
 <script defer>
-    const updateBtns  = document.querySelectorAll(".update_btn_folder");
+    const updateBtns  = document.querySelectorAll("#update_btn_folder");
     const form   = document.querySelector(".updateForm");
-    const delBtns = document.querySelectorAll(".delete_btn_folder");
+    const delBtns = document.querySelectorAll("#delete_btn_folder");
     updateBtns.forEach(b => {
         // get the destination of each folder and set the form action to target said folder.
         const updateLink = `/myfiles/folder/${b.dataset.dest}/edit`

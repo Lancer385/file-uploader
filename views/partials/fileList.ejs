@@ -1,5 +1,23 @@
 <% for(const file of files) { %>
     <div class="filelist">
-        <%= file.name %>
+        <div class="file-info">
+            <svg class="folder-icon" width="20" height="20" aria-hidden="true">
+                <use href="/icons/file.svg#lucide-file"></use>
+            </svg>
+            <a href="#"><span class="folder" id="<%= file.id %>"><%= file.name %></span></a>
+        </div>
+        <div class="file-control">
+            <span class="file-date"><%= file.uploadedAtFormatted %></span>
+            <button type="button" class="icon-btn" id="update_btn_folder" data-dest="<%= file.id %>">
+            <svg class="control-icon" width="20" height="20" aria-hidden="true">
+                <use href="/icons/file-down.svg#lucide-file-down"></use>
+            </svg>
+            </button>
+            <button type="button" class="icon-btn" id="delete_btn_folder" data-dest="<%= file.id  %>">
+            <svg class="control-icon" width="20" height="20" aria-hidden="true">
+                <use href="/icons/trash.svg#lucide-trash"></use>
+            </svg>
+            </button>
+        </div>
     </div>
 <% } %>
