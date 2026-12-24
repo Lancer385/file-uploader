@@ -17,9 +17,9 @@
             </header>
             <form action="/auth/log-in" method="POST">
                 <label for="username">Username</label>
-                <input id="username" name="username" placeholder="username" type="text" />
+                <input id="username" name="username" placeholder="username" type="text" required/>
                 <label for="password">Password</label>
-                <input id="password" name="password" type="password" />
+                <input id="password" name="password" type="password" required/>
                 <button class="button-submit" type="submit">Log In</button>
                 <% if (locals.errorMessage) { %>
                     <span style="color: red; margin: 8px 0; text-align: center;"><%= errorMessage[0] %></span>
