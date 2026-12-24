@@ -1,20 +1,20 @@
 <% for(const file of files) { %>
-    <div class="filelist">
+    <div id="field_<%= file.id %>" class="filelist">
         <div class="file-info">
             <svg class="folder-icon" width="20" height="20" aria-hidden="true">
                 <use href="/icons/file.svg#lucide-file"></use>
             </svg>
-            <a href="myfiles/file/download/<%= file.url %>"><span class="folder" id="<%= file.id %>"><%= file.name %></span></a>
+            <a href="#"><span class="folder"><%= file.name %></span></a>
             <span class="file-size"><%= file.sizeFormatted %></span>
         </div>
         <div class="file-control">
             <span class="file-date"><%= file.uploadedAtFormatted %></span>
-            <button type="button" class="icon-btn" id="update_btn_folder" data-dest="<%= file.id %>">
-            <svg class="control-icon" width="20" height="20" aria-hidden="true">
-                <use href="/icons/file-down.svg#lucide-file-down"></use>
-            </svg>
-            </button>
-            <button type="button" class="icon-btn" id="delete_btn_folder" data-dest="<%= file.id  %>">
+            <a href="myfiles/file/download/<%= file.url %>" class="icon-btn">
+                <svg class="control-icon" width="20" height="20" aria-hidden="true">
+                    <use href="/icons/file-down.svg#lucide-file-down"></use>
+                </svg>
+            </a>
+            <button type="button" class="icon-btn" id="delete_btn_file" data-url="<%= file.url  %>" data-id="<%= file.id %>">
             <svg class="control-icon" width="20" height="20" aria-hidden="true">
                 <use href="/icons/trash.svg#lucide-trash"></use>
             </svg>
@@ -22,3 +22,28 @@
         </div>
     </div>
 <% } %>
+
+<script defer>
+    const delBtnsfile = document.querySelectorAll("#delete_btn_file")
+    delBtnsfile.forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+            console.log(btn.dataset.url)
+            if (!confirm('Are you sure you want to delete this file?')) return;
+            const url = `/myfiles/file/delete/${btn.dataset.url}`;
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                });
+                if (!response.ok) {
+                    throw new Error('Something went wrong');
+                }
+                document.getElementById(`field_${btn.dataset.id}`).remove();
+
+            } catch (error) {
+                console.error('Submit failed:', error.message);
+                alert(error.message);
+            }
+        })
+    })
+</script>
