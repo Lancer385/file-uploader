@@ -12,7 +12,6 @@ import {
 import { fileTypeFromBuffer } from "file-type";
 import { supabase, BUCKET } from "../utils/supabase.js";
 import CustomError from "../utils/customError.js";
-
 async function rootFolderFilesGet(req, res) {
   const [folders, files] = await Promise.all([
     getRootFolders(req.user.id),
@@ -22,8 +21,15 @@ async function rootFolderFilesGet(req, res) {
 }
 
 async function folderGet(req, res) {
-  const folder = await getFolder(req.user.id, req.params.dest);
-  res.render("folder", { user: req.user, folder: folder });
+  try {
+    const folder = await getFolder(req.user.id, req.params.dest);
+    if (!folder) {
+      throw new CustomError("Folder Not Found", 404);
+    }
+    res.render("folder", { user: req.user, folder: folder });
+  } catch (error) {
+    throw new CustomError("Folder Not Found", 404);
+  }
 }
 
 async function createFolderPost(req, res) {
@@ -99,7 +105,6 @@ async function uploadPost(req, res) {
     throw new CustomError(`Upload Failed`, 500);
   }
 }
-
 export {
   rootFolderFilesGet,
   folderGet,
