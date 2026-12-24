@@ -16,6 +16,7 @@
   --action: var(--ebony);
   --on-action: var(--eggshell);
   --border: var(--ash-grey);
+  --action-active: var(--coffee-bean);
   --action-hover: color-mix(in oklab, var(--ebony), var(--coffee-bean) 50%);
 }
 
@@ -39,7 +40,8 @@ button, input {
 header, footer, main, form,
 .container, .inputs, .fieldsets,
 .folderlist, .filelist,
-.nav-btns, .folder-control, .icon-btn,
+.nav-btns, .folder-control, .file-control, .icon-btn,
+.folder-info, .file-info,
 .errorContainer, dialog:modal {
   display: flex;
 }
@@ -127,7 +129,7 @@ h1 {
 .list {
   height: 90%;
   overflow-y: auto;
-  scrollbar-gutter: stable;
+  background-color: rgb(235, 233, 176);
   scrollbar-width: thin;
   scrollbar-color: transparent transparent;
   transition: scrollbar-color 0.2s ease;
@@ -136,9 +138,6 @@ h1 {
   scrollbar-color: var(--action-hover) transparent;
 }
 
-.list::-webkit-scrollbar {
-  width: 6px;
-}
 
 .list::-webkit-scrollbar-track {
   background: transparent;
@@ -166,6 +165,12 @@ h1 {
 .folderlist, .filelist {
   background-color: rgb(235, 233, 176);
   border-bottom: black 1px solid;
+}
+
+.folder-date, .file-date{
+     align-self: center;
+     font-size: .8em;
+     color: color-mix(in oklab, var(--text), transparent 40%);
 }
 form {
   gap: 8px;
@@ -214,9 +219,10 @@ input:is([type="text"], [type="password"], [type="file"]) {
   font-size: .8rem;
   padding: 0.8rem 1.2rem;
 }
-.folder-control {
-  gap: 1px;
+.folder-control, .file-control, .folder-info, .file-info {
+  gap: 2px;
 }
+
 .icon-btn {
   justify-content: flex-end;
   background: none;
@@ -245,6 +251,7 @@ input:is([type="text"], [type="password"], [type="file"]) {
     justify-content: space-around;
   }
   .container {
+    overflow: hidden;
     width: 450px;
   }
   .button-submit {
