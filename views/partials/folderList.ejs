@@ -8,7 +8,7 @@
         </div>
         <div class="folder-control">
             <span class="folder-date"><%= folder.createdAtFormatted %></span>
-            <button type="button" class="icon-btn" command="show-modal" commandfor="edit-modal" id="update_btn_folder" data-dest="<%= folder.dest %>">
+            <button type="button" class="icon-btn" command="show-modal" commandfor="edit-modal" id="update_btn_folder" data-dest="<%= folder.dest %>" data-name="<%= folder.name%>">
             <svg class="control-icon" width="20" height="20" aria-hidden="true">
                 <use href="/icons/folder-pen.svg#lucide-folder-pen"></use>
             </svg>
@@ -23,12 +23,14 @@
 <% } %>
 <script defer>
     const updateBtns  = document.querySelectorAll("#update_btn_folder");
+    const updateInput = document.querySelector("#update_folder_input");
     const form   = document.querySelector(".updateForm");
     const delBtns = document.querySelectorAll("#delete_btn_folder");
     updateBtns.forEach(b => {
         // get the destination of each folder and set the form action to target said folder.
         const updateLink = `/myfiles/folder/${b.dataset.dest}/edit`
         b.addEventListener('click', () => {
+            updateInput.value = b.dataset.name;
             form.action = updateLink;
         });
     })
