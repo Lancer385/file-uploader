@@ -22,12 +22,12 @@
         <input id="password" name="password" type="password" required/>
         <label for="confirmPassword">Confirm Password</label>
         <input id="confirmPassword" name="confirmPassword" type="password" required/>
+        </div>
+        <button class="button-submit" type="submit">Sign Up</button>
         <% if (locals.errors) { %>
           <%- include("partials/errors", { errors: errors }) %>
         <% }%>
-        <div id="errorMsg" style="color: red; margin: 8px 0;">
-        </div>
-        <button class="button-submit" type="submit">Sign Up</button>
+        <div id="errorMsg" style="color: red;">
       </form>
     </div>
   </main>

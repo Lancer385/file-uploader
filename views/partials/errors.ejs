@@ -1,4 +1,7 @@
 <% if (locals.errors) { %>
-    <% for (const error of errors) { %>
-        <span style="color: red; margin: 0; font-size: 12px;"><%= error.msg %></span> <br>
-<% }}%>
+    <div>
+        <% for (const error of errors) { %>
+            <div style="color: red; margin: 0; font-size: 10px;"><%= error.msg %></div>
+        <% } %>
+    </div>
+<% }%>
